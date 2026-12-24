@@ -255,6 +255,7 @@
       rect(c, -9, -7, 16, 14, 2, P.surface, P.navy, 1.5);
       dot(c, 0, 0, 3.4, P.accent);
       c.restore();
+      rect(c, 6, H - 21, 39, 15, 3, P.surface);
       text(c, 'lidar', 10, H - 10, P.soft);
       c.restore();
 
@@ -656,67 +657,108 @@
 
   // ----------------------------------------------------------------- Coral
   // One reef drawn twice: camera image and class mask, split at the scan line.
+  // Works at any width: the reef continues to the right on wide cards.
   SCENES.coral = {
-    still: 1.7,
+    still: 2.3,
     draw(c, t, W, H) {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
       const reef = (k) => {
         const sway = Math.sin(t * 1.1) * 0.05;
+        const ground = (x) => 148 + 6 * Math.sin(x / 31) + 3 * Math.sin(x / 13);
+        const back = [[0, H]];
+        for (let x = 0; x <= W + 8; x += 8) back.push([x, 126 + 11 * Math.sin(x / 47 + 1) + 4 * Math.sin(x / 17)]);
+        back.push([W + 8, H]);
+        withAlpha(c, 0.45, () => poly(c, back, k.sand));
         const floor = [[0, H]];
-        for (let x = 0; x <= W; x += 8) floor.push([x, 148 + 6 * Math.sin(x / 31) + 3 * Math.sin(x / 13)]);
-        floor.push([W, H]);
+        for (let x = 0; x <= W + 8; x += 8) floor.push([x, ground(x)]);
+        floor.push([W + 8, H]);
         poly(c, floor, k.sand);
-        const branch = (x, y, a, len, w, col) => {
+
+        const branch = (x, y, a, len, w) => {
           const e = [x + Math.cos(a) * len, y + Math.sin(a) * len];
-          line(c, [[x, y], e], col, w);
+          line(c, [[x, y], e], k.a, w);
           if (len < 9) return;
-          branch(e[0], e[1], a - 0.42 + sway, len * 0.76, w * 0.75, col);
-          branch(e[0], e[1], a + 0.38 + sway, len * 0.72, w * 0.75, col);
+          branch(e[0], e[1], a - 0.42 + sway, len * 0.76, w * 0.75);
+          branch(e[0], e[1], a + 0.38 + sway, len * 0.72, w * 0.75);
         };
-        branch(52, 152, -1.6, 27, 8, k.a);
-        branch(196, 156, -1.5, 22, 7, k.a);
-        [[112, 152, 27], [141, 156, 18], [286, 154, 30]].forEach((b) => {
-          c.beginPath();
-          c.arc(b[0], b[1], b[2], Math.PI, 0);
-          c.fillStyle = k.b;
-          c.fill();
+        const dome = (x, r) => {
+          const y = ground(x) + 5;
+          c.beginPath(); c.arc(x, y, r, Math.PI, 0); c.fillStyle = k.b; c.fill();
           if (!k.detail) return;
           for (let i = 1; i < 4; i++) {
-            c.beginPath();
-            c.arc(b[0], b[1], b[2] * (i / 4), Math.PI * 1.1, -0.3);
-            c.strokeStyle = k.detail;
-            c.lineWidth = 1.5;
-            c.stroke();
+            c.beginPath(); c.arc(x, y, r * (i / 4), Math.PI * 1.1, -0.3);
+            c.strokeStyle = k.detail; c.lineWidth = 1.5; c.stroke();
           }
+        };
+        const tubes = (x) => [[0, 34], [11, 26], [19, 18]].forEach((s) => {
+          const y = ground(x) + 4;
+          line(c, [[x + s[0], y], [x + s[0] + sway * 60, y - s[1]]], k.c, 9);
+          if (k.detail) c.beginPath(), c.ellipse(x + s[0] + sway * 60, y - s[1] - 2, 3, 1.6, 0, 0, TAU), c.fillStyle = k.detail, c.fill();
         });
-        [[232, 152, 34], [243, 153, 26], [251, 154, 18]].forEach((s) => {
-          line(c, [[s[0], s[1]], [s[0] + sway * 60, s[1] - s[2]]], k.c, 9);
-        });
+        const fan = (x, r) => {
+          const y = ground(x) + 3;
+          for (let i = -4; i <= 4; i++) {
+            const a = -Math.PI / 2 + i * 0.2 + sway * 2;
+            line(c, [[x, y], [x + Math.cos(a) * r, y + Math.sin(a) * r]], k.c, 2.4);
+          }
+          [0.55, 0.8, 1].forEach((q) => {
+            c.beginPath(); c.arc(x, y, r * q, -Math.PI / 2 - 0.8 + sway * 2, -Math.PI / 2 + 0.8 + sway * 2);
+            c.strokeStyle = k.c; c.lineWidth = 2; c.stroke();
+          });
+        };
+        for (let o = 0; o < W; o += 340) {
+          branch(o + 50, ground(o + 50) + 4, -1.6, 27, 8);
+          dome(o + 112, 27); dome(o + 141, 18);
+          branch(o + 194, ground(o + 194) + 4, -1.5, 22, 7);
+          tubes(o + 230);
+          dome(o + 287, 29);
+          fan(o + 326, 30);
+        }
       };
-      const dark = P.surface === '#171B21';
-      rect(c, 0, 0, W, H, 0, dark ? '#10303A' : '#8DB9BF');
+
+      // camera image
+      const sea = c.createLinearGradient(0, 0, 0, H);
+      sea.addColorStop(0, dark ? '#1B5160' : '#A5D0D3');
+      sea.addColorStop(1, dark ? '#0C2831' : '#6FA3AD');
+      rect(c, 0, 0, W, H, 0, sea);
+      for (let i = 0; i * 95 < W + 60; i++) {
+        const x = i * 95 + 14 * Math.sin(t * 0.4 + i);
+        withAlpha(c, 0.07, () => poly(c, [[x, 0], [x + 24, 0], [x - 22, H], [x - 78, H]], '#FFFFFF'));
+      }
       reef(dark
-        ? { sand: '#2A4A4C', a: '#4B6B62', b: '#5A6E5C', c: '#4F6470', detail: '#46584A' }
-        : { sand: '#A9C2B4', a: '#7C9C8C', b: '#8FA486', c: '#7E95A0', detail: '#7A9074' });
-      for (let i = 0; i < 26; i++) {
-        withAlpha(c, 0.3, () => dot(c, (rnd(i) * W + t * 5) % W, (rnd(i + 40) * 140 + t * 3) % 140, 1.2, '#FFFFFF'));
+        ? { sand: '#2A4A4C', a: '#5F8074', b: '#6B8069', c: '#5D7583', detail: '#4A5F4E' }
+        : { sand: '#A9C2B4', a: '#6F9382', b: '#869D7C', c: '#718B98', detail: '#6C8466' });
+      for (let i = 0; i < 9; i++) {
+        const x = ((t * 13 + (i % 3) * 13 + Math.floor(i / 3) * 210 + rnd(i) * 9) % (W + 60)) - 30;
+        const y = 62 + Math.floor(i / 3) * 15 + (i % 3) * 8 + Math.sin(t * 1.5 + i) * 3;
+        const f = Math.sin(t * 9 + i) * 1.4;
+        c.beginPath(); c.ellipse(x, y, 5.5, 2.5, 0, 0, TAU); c.fillStyle = dark ? '#C9DDDA' : '#3F6672'; c.fill();
+        poly(c, [[x - 4.5, y], [x - 9, y - 2.8 + f], [x - 9, y + 2.8 + f]], dark ? '#C9DDDA' : '#3F6672');
+      }
+      for (let i = 0; i < W / 12; i++) {
+        withAlpha(c, 0.3, () => dot(c, (rnd(i) * W + t * 5) % W, (rnd(i + 40) * 140 + t * 3) % 140, 1, '#FFFFFF'));
       }
 
-      const x = W / 2 + Math.sin(t * 0.7 - 1.2) * (W / 2 - 34);
+      // class mask, revealed behind the scan line
+      const x = W / 2 + Math.sin(t * 0.55 - 1.2) * (W / 2 - 36);
       c.save();
       c.beginPath(); c.rect(0, 0, x, H); c.clip();
       rect(c, 0, 0, W, H, 0, P.water);
       reef({ sand: P.mute, a: P.red, b: P.amber, c: P.blue });
       c.restore();
-      line(c, [[x, 34], [x, H]], P.surface, 2);
+      line(c, [[x, 34], [x, H]], '#FFFFFF', 1.6);
 
-      // ROV above the scan line
-      withAlpha(c, 0.18, () => poly(c, [[x - 7, 34], [x + 7, 34], [x + 34, 150], [x - 34, 150]], '#FFFFFF'));
-      line(c, [[x, 15], [x + 5, 7], [x - 3, 0]], P.navy, 1.4);
-      rect(c, x - 18, 14, 36, 9, 4, P.amber);
-      rect(c, x - 15, 23, 30, 11, 2, P.navy);
-      dot(c, x, 29, 3, P.surface);
-      if (x > 62) text(c, 'mask', 10, 18, P.navy);
-      if (x < W - 72) text(c, 'camera', W - 10, 18, dark ? '#CFE3E6' : '#16323A', 'right');
+      // ROV carrying the camera
+      const y = Math.sin(t * 1.3) * 1.5;
+      withAlpha(c, 0.18, () => poly(c, [[x - 7, 36 + y], [x + 7, 36 + y], [x + 36, 150], [x - 36, 150]], '#FFFFFF'));
+      line(c, [[x, 15 + y], [x + 5, 8], [x - 3, 0]], P.navy, 1.2);
+      rect(c, x - 18, 14 + y, 36, 9, 4, P.amber);
+      rect(c, x - 15, 23 + y, 30, 11, 2, dark ? '#0F1216' : P.navy);
+      dot(c, x, 29 + y, 3.2, '#FFFFFF');
+      dot(c, x, 29 + y, 1.5, P.accent);
+      [-21, 21].forEach((o) => rect(c, x + o - 3, 17 + y, 6, 11, 2, dark ? '#0F1216' : P.navy));
+      if (x > 66) text(c, 'mask', 10, 18, P.navy);
+      if (x < W - 76) text(c, 'camera', W - 10, 18, dark ? '#CFE3E6' : '#16323A', 'right');
     }
   };
 
@@ -1380,8 +1422,8 @@
     it.ctx.setTransform(k, 0, 0, k, 0, 0);
     const W = it.el.width / k;
     it.ctx.clearRect(0, 0, W, H);
-    // Scenes are composed 320 units wide; only the ASV scene uses the full width.
-    if (it.el.dataset.scene === 'asv') it.scene.draw(it.ctx, it.t, W, H);
+    // Scenes are composed 320 units wide; only the ASV and coral scenes adapt to the full width.
+    if (it.el.dataset.scene === 'asv' || it.el.dataset.scene === 'coral') it.scene.draw(it.ctx, it.t, W, H);
     else {
       it.ctx.scale(W / 320, 1);
       it.scene.draw(it.ctx, it.t, 320, H);
