@@ -210,34 +210,66 @@ My long-term goal is to conduct research and develop autonomous robotic systems 
   <!-- PROJECTS -->
   <section id="projects" class="section">
     <p class="eyebrow">[ projects ]</p>
-    <h2>Featured work</h2>
+    <div class="projects-head">
+      <h2>Featured work</h2>
+      <button id="motion-toggle" class="btn btn-ghost btn-small motion-toggle" type="button" hidden>Pause animations</button>
+    </div>
     <div class="project-grid">
 
+      <div class="project-card project-card-wide">
+        <canvas class="scene scene-wide" data-scene="asv" aria-hidden="true"></canvas>
+        <h3>Autonomous Surface Vehicle Perception</h3>
+        <p class="project-meta">CURLY Lab, University of Michigan · Sep – Nov 2026</p>
+        <p>Perception stack for an autonomous surface vehicle, using LiDAR and an RGB-D camera for marine navigation. I also calibrated the RGB-D camera and contributed to the CAD design of the vehicle hardware.</p>
+        <div class="tag-row"><span>LiDAR</span><span>RGB-D</span><span>Camera Calibration</span><span>CAD</span></div>
+      </div>
+
       <div class="project-card">
+        <canvas class="scene" data-scene="armlab" aria-hidden="true"></canvas>
+        <h3>ArmLab: Block Stacking Arm</h3>
+        <p class="project-meta">ROB 550 · Team of 4 · Fall 2026</p>
+        <p>A 6-DOF Lite 6 arm that finds, sorts, and stacks colored blocks using an overhead RGB-D camera. With closed-form inverse kinematics and AprilTag calibration, it located test blocks to 1.2 mm on average and built a 15-block tower in competition.</p>
+        <div class="tag-row"><span>Inverse Kinematics</span><span>OpenCV</span><span>RealSense</span><span>AprilTag</span></div>
+      </div>
+
+      <div class="project-card">
+        <canvas class="scene" data-scene="botlab" aria-hidden="true"></canvas>
+        <h3>BotLab: Maze Explorer &amp; Forklift</h3>
+        <p class="project-meta">ROB 550 · Team of 4 · Fall 2026</p>
+        <p>An MBot that maps a maze with particle-filter SLAM, explores it on its own, and plans its way home with A*. We added a 3D-printed forklift, and I took on the Warehouse Challenge: finding crates by AprilTag, then lifting and stacking them.</p>
+        <div class="tag-row"><span>ROS2</span><span>SLAM</span><span>A*</span><span>Raspberry Pi 5</span></div>
+      </div>
+
+      <div class="project-card">
+        <canvas class="scene" data-scene="twin" aria-hidden="true"></canvas>
         <h3>Digital Twin of a FANUC R-50i Robot Controller</h3>
         <p>Digital twin built in NVIDIA Isaac Sim for simulation, performance analysis, and virtual validation of industrial robot operations, with ROS2 integration for controller testing.</p>
         <div class="tag-row"><span>Isaac Sim</span><span>ROS2</span><span>Digital Twin</span></div>
       </div>
 
       <div class="project-card">
+        <canvas class="scene" data-scene="coral" aria-hidden="true"></canvas>
         <h3>Coral Reef Semantic Segmentation</h3>
         <p>Lightweight real-time segmentation system using teacher–student distillation (SegFormer, UNet, PIDNet), deployed on a Jetson Nano for live coral classification from ROV footage.</p>
         <div class="tag-row"><span>SegFormer</span><span>UNet</span><span>PIDNet</span><span>Jetson Nano</span></div>
       </div>
 
       <div class="project-card">
+        <canvas class="scene" data-scene="fire" aria-hidden="true"></canvas>
         <h3>Autonomous Firefighting Robot</h3>
         <p>Fully simulated robot that detects and extinguishes fires using SLAM navigation, YOLOv8 fire detection, and thermal vision, with a robotic arm launching an extinguisher ball on target.</p>
         <div class="tag-row"><span>ROS Noetic</span><span>Gazebo</span><span>YOLOv8</span><span>SLAM</span></div>
       </div>
 
       <div class="project-card">
+        <canvas class="scene" data-scene="gesture" aria-hidden="true"></canvas>
         <h3>GestureSync Music Controller</h3>
         <p>Touchless system on a Raspberry Pi and webcam for controlling music, multimedia, and system navigation — real-time gesture control with no physical peripherals, built for hands-free environments.</p>
         <div class="tag-row"><span>MediaPipe</span><span>PyAutoGUI</span><span>Raspberry Pi</span></div>
       </div>
 
       <a class="project-card" href="https://github.com/admiral-vader88/PBLDIYAPRANAV" target="_blank" rel="noopener">
+        <canvas class="scene" data-scene="sign" aria-hidden="true"></canvas>
         <h3>Sign Language Detection Model</h3>
         <p>Real-time sign language detection that bridges communication for individuals with speech or hearing impairments, translating webcam gestures into text using TensorFlow Object Detection.</p>
         <div class="tag-row"><span>TensorFlow</span><span>Python</span><span>OpenCV</span></div>
@@ -245,18 +277,21 @@ My long-term goal is to conduct research and develop autonomous robotic systems 
       </a>
 
       <div class="project-card">
+        <canvas class="scene" data-scene="ppe" aria-hidden="true"></canvas>
         <h3>PPE Detection Kit</h3>
         <p>Smart safety gate that verifies helmet, mask, goggles, and vest compliance via YOLOv8 before an Arduino-controlled servo grants access.</p>
         <div class="tag-row"><span>YOLOv8</span><span>Arduino UNO</span><span>ESP32</span></div>
       </div>
 
       <div class="project-card">
+        <canvas class="scene" data-scene="attendance" aria-hidden="true"></canvas>
         <h3>Smart Attendance System (SMAT)</h3>
-        <p>Automated, contactless attendance tracking using facial recognition on a Raspberry Pi and webcam, eliminating manual marking for classrooms and offices in real time.</p>
-        <div class="tag-row"><span>Raspberry Pi</span><span>OpenCV</span><span>face_recognition</span></div>
+        <p>Automated attendance built two ways: contactless facial recognition on a Raspberry Pi and webcam, and RFID card scanning on a custom ESP32 PCB that logs entries and exits at the door.</p>
+        <div class="tag-row"><span>Raspberry Pi</span><span>OpenCV</span><span>ESP32</span><span>RFID</span><span>PCB Design</span></div>
       </div>
 
       <a class="project-card" href="https://github.com/admiral-vader88/spacepurpose" target="_blank" rel="noopener">
+        <canvas class="scene" data-scene="debris" aria-hidden="true"></canvas>
         <h3>StellarCycle</h3>
         <p>AI system classifying space debris into recyclable and non-recyclable categories from spectrometric and visual data, with a Flask UI for real-time image analysis to support sustainable space operations.</p>
         <div class="tag-row"><span>ResNet18</span><span>Flask</span><span>Deep Learning</span></div>
@@ -269,36 +304,42 @@ My long-term goal is to conduct research and develop autonomous robotic systems 
     <div class="project-grid project-grid-compact">
 
       <a class="project-card project-card-compact" href="https://github.com/admiral-vader88/OAROBOT" target="_blank" rel="noopener">
+        <canvas class="scene scene-compact" data-scene="avoid" aria-hidden="true"></canvas>
         <h3>Obstacle Avoidance Robot</h3>
         <p>Autonomous navigation using ultrasonic sensors and a dual-motor driver.</p>
         <span class="card-link">GitHub →</span>
       </a>
 
       <a class="project-card project-card-compact" href="https://github.com/admiral-vader88/objectdetection" target="_blank" rel="noopener">
+        <canvas class="scene scene-compact" data-scene="detect" aria-hidden="true"></canvas>
         <h3>Real-Time Object Detection</h3>
         <p>Webcam-based detection using a pre-trained YOLO model.</p>
         <span class="card-link">GitHub →</span>
       </a>
 
       <a class="project-card project-card-compact" href="https://github.com/admiral-vader88/medicalpredict" target="_blank" rel="noopener">
+        <canvas class="scene scene-compact" data-scene="svm" aria-hidden="true"></canvas>
         <h3>Disease Prediction</h3>
         <p>SVM-based model predicting likely diseases from symptoms.</p>
         <span class="card-link">GitHub →</span>
       </a>
 
       <a class="project-card project-card-compact" href="https://github.com/admiral-vader88/webtechsneaker" target="_blank" rel="noopener">
+        <canvas class="scene scene-compact" data-scene="sneaker" aria-hidden="true"></canvas>
         <h3>Sneakerhead</h3>
         <p>E-commerce sneaker storefront with cart and AJAX browsing.</p>
         <span class="card-link">GitHub →</span>
       </a>
 
       <a class="project-card project-card-compact" href="https://github.com/admiral-vader88/pyweather" target="_blank" rel="noopener">
+        <canvas class="scene scene-compact" data-scene="weather" aria-hidden="true"></canvas>
         <h3>PyWeather</h3>
         <p>Terminal tool pulling live weather via the OpenWeather API.</p>
         <span class="card-link">GitHub →</span>
       </a>
 
       <a class="project-card project-card-compact" href="https://github.com/admiral-vader88/chatbot" target="_blank" rel="noopener">
+        <canvas class="scene scene-compact" data-scene="chat" aria-hidden="true"></canvas>
         <h3>Gemini Chatbot</h3>
         <p>Streamlit chat interface built on Google's Gemini API, with persistent chat history.</p>
         <span class="card-link">GitHub →</span>
@@ -464,5 +505,6 @@ My long-term goal is to conduct research and develop autonomous robotic systems 
 </footer>
 
 <script src="script.js"></script>
+<script src="animations.js"></script>
 </body>
 </html>
