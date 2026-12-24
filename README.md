@@ -9,11 +9,11 @@ My personal site, covering my work in robot perception, autonomous navigation, s
 | Project | What it does | Built with |
 |---|---|---|
 | Autonomous Surface Vehicle Perception | LiDAR and RGB-D perception for marine navigation (CURLY Lab) | LiDAR, RGB-D, camera calibration |
-| ArmLab: Block Stacking Arm | Finds, sorts, and stacks colored blocks with a 6-DOF arm (ROB 550, team of 4) | Inverse kinematics, OpenCV, AprilTag |
-| BotLab: Maze Explorer & Forklift | Maps and explores a maze, then lifts and stacks crates (ROB 550, team of 4) | ROS2, SLAM, A* |
+| [ArmLab: Block Stacking Arm](https://github.com/admiral-vader88/ArmLab-Rob550) | Finds, sorts, and stacks colored blocks with a 6-DOF arm (ROB 550, team of 4) | Inverse kinematics, OpenCV, AprilTag |
+| [BotLab: Maze Explorer & Forklift](https://github.com/admiral-vader88/BotLab-Rob550) | Maps and explores a maze, then lifts and stacks crates (ROB 550, team of 4) | ROS2, SLAM, A* |
 | FANUC Digital Twin | Simulates an industrial robot for virtual validation | NVIDIA Isaac Sim, ROS2 |
 | Coral Reef Segmentation | Segments coral in ROV footage in real time | SegFormer, UNet, PIDNet, Jetson Nano |
-| Autonomous Firefighting Robot | Finds and extinguishes fires in simulation | ROS Noetic, Gazebo, YOLOv8 |
+| [Autonomous Firefighting Robot](https://github.com/admiral-vader88/autonomous-firefighting-robot) | Finds and extinguishes fires in simulation ([paper](https://link.springer.com/chapter/10.1007/978-3-032-19529-6_24)) | ROS Noetic, Gazebo, YOLOv8 |
 
 The site has more projects, along with my publications, patents, and experience.
 
