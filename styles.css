@@ -474,6 +474,54 @@ a.project-card:hover {
   margin-bottom: 0.6em;
 }
 
+/* Project animations (drawn by animations.js) */
+.projects-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75em 1.5em;
+  margin-bottom: 1.8em;
+}
+
+.projects-head h2 { margin-bottom: 0; }
+
+.motion-toggle {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+.motion-toggle[hidden] { display: none; }
+
+.scene {
+  display: block;
+  width: calc(100% + 3em);
+  aspect-ratio: 16 / 9;
+  margin: -1.5em -1.5em 1.25em;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  border-radius: 9px 9px 0 0;
+}
+
+.scene-compact {
+  width: calc(100% + 2.5em);
+  aspect-ratio: 320 / 110;
+  margin: -1.1em -1.25em 1em;
+}
+
+.project-card .project-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  margin-bottom: 0.7em;
+}
+
+/* The wide card takes two columns whenever there are at least two. */
+@media (min-width: 640px) {
+  .project-card-wide { grid-column: span 2; }
+  .scene-wide { aspect-ratio: 32.9 / 9; }
+}
+
 /* Research / recognition lists */
 .research-grid {
   display: grid;
@@ -704,6 +752,15 @@ a.list-title:hover {
 }
 
 /* Responsive */
+/* Tablets: the section links move to their own row so the header fits. */
+@media (max-width: 900px) {
+  .header-inner { flex-wrap: wrap; gap: 0.7em 0.8em; }
+  .logo { margin-right: auto; }
+  .site-header nav { order: 1; flex-basis: 100%; }
+  .site-header nav ul { justify-content: space-between; }
+  .section { scroll-margin-top: 100px; }
+}
+
 @media (max-width: 720px) {
   .site-header nav { display: none; }
   .header-inner { flex-wrap: wrap; row-gap: 0.6em; }
