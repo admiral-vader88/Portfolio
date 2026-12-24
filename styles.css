@@ -527,8 +527,9 @@ a.card-link:hover { text-decoration: underline; }
 
 /* The wide card takes two columns whenever there are at least two. */
 @media (min-width: 640px) {
-  .project-card-wide { grid-column: span 2; }
-  .scene-wide { aspect-ratio: 32.9 / 9; }
+  .project-card-wide { grid-column: span 2; display: flex; flex-direction: column; }
+  /* Grows to fill the card when its neighbor is taller. */
+  .scene-wide { aspect-ratio: 32.9 / 9; flex: 1 0 auto; }
 }
 
 /* Research / recognition lists */
